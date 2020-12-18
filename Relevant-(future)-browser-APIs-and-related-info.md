@@ -20,3 +20,6 @@ on indenting lists
 
 * https://d-toybox.com/studio/lib/input_event_viewer.html 
 debugging order of input events 
+
+* https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Whitespace
+whitespace handling in firefox
