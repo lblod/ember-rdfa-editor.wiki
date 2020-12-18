@@ -2,4 +2,4 @@
 
 Linked-data aware contenteditable editor
 
-[Architecture overview](./Core-architecture.md)
+[Architecture overview](https://github.com/lblod/ember-rdfa-editor/wiki/Core-architecture)
