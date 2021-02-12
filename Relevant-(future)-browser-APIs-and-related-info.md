@@ -3,6 +3,10 @@
 > This specification defines UI Events which extend the DOM Event objects defined in [DOM]. UI Events are those typically implemented by visual user agents for handling user interaction such as mouse and keyboard input.
 * https://www.w3.org/TR/input-events-1/
 > This specification defines additions to events for text and related input to allow for the monitoring and manipulation of default browser behavior in the context of text editor applications and other applications that deal with text input and text formatting. This specification builds on the UI events spec [UI-EVENTS]. (fully implemented by chromium/webkit, partial support in firefox)
+
+* https://w3c.github.io/input-events/#interface-InputEvent-Attributes
+Overview of beforeinput event types, probably want a similar command for most of them
+
 *  https://w3c.github.io/editing/ & https://github.com/w3c/editing/
 > Editing Task Force is a part of W3C WebApps Working Group.
 > Its mission is to gather and incubate emerging ideas as they pertain to rich text editor development.
