@@ -1,6 +1,6 @@
 # Core architecture
 
-![Overview of the current architecture](./CommandAPI.svg)
+![Overview of the current architecture](./editor-overview.svg)
 
 ## RawEditor
 
@@ -16,7 +16,7 @@ It should implement a model of the document which commands can then modify. Whet
 as a Virtual DOM with a read-update-write cycle or as a collection of utility methods for the real DOM should
 not matter for the consuming components.
 
-### RichSelection
+### ModelSelection
 
 Represents and calculates contextual information of the current selection such as text attribute state. 
 Should be performant as it runs on every selectionchange event, which fires very often.
@@ -35,7 +35,7 @@ A command only receives a reference to the Model, and thus cannot call other com
 
 ## Compatibility Layers
 
-PernetRawEditor and LegacyEditor are compatibility versions of the RawEditor to allow existing plugins to keep
+PernetRawEditor and LegacyEditor (not pictured) are compatibility versions of the RawEditor to allow existing plugins to keep
 functioning while the system is under construction. New code should avoid using their methods,
 but they are available in case quick fixes need to be made. For the time being, consuming code can expect
 to have access to the full LegacyRawEditor, but as mentioned, this will be deprecated soon(ish).
