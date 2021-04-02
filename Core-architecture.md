@@ -1,6 +1,6 @@
 # Core architecture
 
-![Overview of the current architecture](./editor-overview.svg)
+![Overview of the current architecture](./editor_overview.svg)
 
 ## RawEditor
 
