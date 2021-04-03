@@ -37,4 +37,10 @@ The assumption here is that the user does not care if the order gets rearranged
 
 this follows from assumption 2 and 3
 
+### 5. Setting or removing a textproperty does not change the textual content
+
+This includes invisible spaces.
+
+
+
 
