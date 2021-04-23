@@ -9,11 +9,11 @@ This can best be described as follows:
 - Now pick two positions anywhere in the tree. 
 - Start reading on the "first" position, reading left to right top to bottom as if it were a book. 
 
-Every text node and opening tag encountered will be visited, in the order you are reading them.
+Every text node and **opening** tag encountered will be visited, in the order you are reading them.
 
 If either of the positions are inside of a textnode, that node is included.
 
-Note here that you do not "visit" a node when you encounter its closing tag. This can mean that you visit a node's children without visiting the node itself. If this is not what you want, you can enable the `visitParentUpwards` toggle. This now means that you visit the node whenever you encounter a closing tag as well. Note that this means that a lot of nodes may be visited twice!
+Note here that you do not "visit" a node when you encounter its **closing** tag. This can mean that you visit a node's children without visiting the node itself. If this is not what you want, you can enable the `visitParentUpwards` toggle. This now means that you visit the node whenever you encounter a closing tag as well. Note that this means that a lot of nodes may be visited twice!
 
 # Filtering
 
