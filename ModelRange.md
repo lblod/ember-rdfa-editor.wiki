@@ -8,7 +8,6 @@ A ModelRange is a container holding two ModelPositions and is the main unit of o
 
 true if start and end have a common ancestor that satisfies the predicate
 
-## Ideas for future extensions
 
 ### `contains(predicate: (node: ModelNode) => true)`
 
@@ -17,6 +16,9 @@ true if any node between start and end satisfies the predicate.
 this uses the `visitParentUpwards` strategy of [ModelTreeWalker][treewalker]
 
 This means that when reading the xml representation top to bottom left to right, visit and check a node when you encounter _either_ its start or end tag.
+
+
+## Ideas for future extensions
 
 ### `touches(predicate: (node: ModelNode) => true)`
 
