@@ -21,7 +21,8 @@ true when `contains` returns true for predicate. Additionally, also returns true
 
 ### `wraps(predicate: (node: ModelNode) => true)`
 
-true if any node fully contained by this range satisfies the predicate
+true if any node fully contained by this range satisfies the predicate.
+
 When reading the xml representation: only visit a node when you have encountered both its start _and_ end tag
 
 [treewalker]: https://github.com/lblod/ember-rdfa-editor/wiki/TreeWalker
