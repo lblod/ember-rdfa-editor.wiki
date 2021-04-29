@@ -52,4 +52,18 @@ Because the InsertOperation both overwrites and supports "inserting" an empty li
 
 _reminder_: a confined range is a range for which the start and end position have the same parent
 
+A nice way to visualize this algorithm is as follows:
+
+- take the xml representation of the tree and paste it in your favorite text editor
+- split the textnodes at the start and end (aka `<text>abcd</text>` becomes `<text>ab</text><text>cd</text>` for example)
+- put your cursor at the start position (this will now always be right before a full node because of the split*)
+- drag a selection until the end position
+
+Every node for which **both its start and end** tags are fully selected will be deleted. Nodes with only their start **or** end tags in the selection will **not** be deleted and their structure will be preserved.
+
+\* quick reminder: with modelpositions `|<text>...</text>` is the same position as `<text>|....</text>`, so choose the former here
+### collapsed range
+
+When the range is collapsed, the split will still occur but no nodes will be deleted.
+
 [treewalker]: https://github.com/lblod/ember-rdfa-editor/wiki/TreeWalker
