@@ -61,6 +61,8 @@ A nice way to visualize this algorithm is as follows:
 
 Every node for which **both its start and end** tags are fully selected will be deleted. Nodes with only their start **or** end tags in the selection will **not** be deleted and their structure will be preserved.
 
+(You can also look at it as follows: with your selection as described above, hit delete, and then repair the resulting xml by adding start and end tags where appropriate)
+
 \* quick reminder: with modelpositions `|<text>...</text>` is the same position as `<text>|....</text>`, so choose the former here
 ### collapsed range
 
