@@ -8,6 +8,8 @@ A ModelRange is a container holding two ModelPositions and is the main unit of o
 
 true if start and end have a common ancestor that satisfies the predicate
 
+## Ideas for future extensions
+
 ### `contains(predicate: (node: ModelNode) => true)`
 
 true if any node between start and end satisfies the predicate.
