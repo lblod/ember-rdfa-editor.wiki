@@ -48,7 +48,7 @@ Being a generic class, the treewalker can accept a single type parameter which s
 
 The operating range of the walker. As specified, if the range stars or ends "inside" of a textnode, that node will also be visited.
 To visit all nodes in the tree, provide a range from before the first child of the root until after the last, like so:
-```
+```ts
 const range = ModelRange.fromPaths(root, [0], [root.getMaxOffset()]);
 
 //equivalent
