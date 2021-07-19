@@ -2,7 +2,7 @@
 
 This document tries to describe a few use cases for plugins in the editor. The idea is to capture different ways a plugin can/wants to interact with the user and the document. When designing an API for plugins we can then see how these different use cases would be solved using the API. The use cases are presented here in a random order and are not exhaustive. Feel free to add use cases that present interactions not present in other use cases.
 
-See also research on plugins in other editors for how it could look visually https://www.figma.com/file/7pluW0V9gbc38iNEHWJzq7/plugin-research?node-id=0%3A1
+See also research on plugins in other editors for how it could look visually https://www.figma.com/file/7pluW0V9gbc38iNEHWJzq7/plugin-research?node-id=0%3A1 and how that could translate to our editor https://www.figma.com/file/7pluW0V9gbc38iNEHWJzq7/plugin-research?node-id=0%3A1
 
 
 ## Case 1: abbreviation plugin
