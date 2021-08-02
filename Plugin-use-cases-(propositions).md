@@ -2,6 +2,8 @@
 
 A description of all the different use cases mentioned in this document can be found [here](https://github.com/lblod/ember-rdfa-editor/wiki/plugin-use-cases).
 
+A first implementation of some of the ideas mentioned below, can be found here: https://github.com/RobbeDP/ember-rdfa-editor-event-based-plugin. Make sure to also check the wiki of this repository for more information.
+
 ## General problems
 Plugins need to make use of classes defined in the core editor (call their constructor, call their static methods etc). Also types defined in the editor might be useful in the plugins (if we use typescript). 
 
