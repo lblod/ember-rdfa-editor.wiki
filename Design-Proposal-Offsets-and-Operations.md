@@ -31,7 +31,7 @@ while also introducing an unnecessary abstraction layer.
 
 <a id="org0996cae"></a>
 
-## Proposal
+## Proposal (implemented)
 
 We keep the concept of a path from root, but rather than working with indices, we work with offsets.
 The offset of a position in a node is defined as the sum of the offsetSizes of all "things"

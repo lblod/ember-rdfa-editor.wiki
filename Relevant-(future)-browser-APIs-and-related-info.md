@@ -27,3 +27,9 @@ debugging order of input events
 
 * https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Whitespace
 whitespace handling in firefox
+
+* https://github.com/ngryman/tree-crawl
+interesting tree traversal library with some good links about performance optimization should we ever get there
+
+* https://www.w3.org/TR/rdfa-core/#s_model
+rdfa processing model 
