@@ -2,41 +2,43 @@
 
 ![Overview of the current architecture](./editor_overview_V2.svg)
 
-## RawEditor
+## RdfaEditor
 
-Core entrypoint for any editing operations. Plugins and core components receive a RawEditor
-instance and are expected to delegate any DOM operations to it via the use of Commands. 
-Editing the DOM directly is not supported.
+The entrypoint ember component to be rendered in the host app. It's responsible for all initialization (some of which it delegates to `ContentEditable`) and provides the host app with an `EditorController`. 
 
+## ContentEditable
 
-## Model
+Ember component which wraps the actual contenteditable div. Responsible for setting up event listeners (which simply refire `EditorEvents` to allow custom event structures) and initializing the editor instance
 
-Abstraction layer over the DOM. This is the only class that is allowed to interact with the raw DOM.
-It should implement a model of the document which commands can then modify. Whether this is implemented 
-as a Virtual DOM with a read-update-write cycle or as a collection of utility methods for the real DOM should
-not matter for the consuming components.
+## Editor
 
-### ModelSelection
+Single instance (but not singleton!) container class exposing core editing API. Sets up a model and an `EventBus` which it manages for its entire lifetime. 
 
-Represents and calculates contextual information of the current selection such as text attribute state. 
-Should be performant as it runs on every selectionchange event, which fires very often.
+## EditorModel
 
-It's structure is subject to change.
+Holds the virtual dom, a `ModelSelection`, and exposes methods to modify it via a `Mutator`. Think of it as the "document". 
 
+## EditorController
+
+Consumers (aka plugins or the host app) receive a controller instance as their interface to the editor. Every consumer gets its own unique instance. A controller simply wraps the editor instance and delegates most of its api to it. Where relevant it injects its own unique name, so any modification and event can be traced back to its originating controller. This is crucial and the main reason for the existence of controllers. This way, plugins can safely listen to `contentChange`-type events and modify the vdom in their handlers, cause they can easily filter out change events that originate from their own changes, preventing infinite loops.
+
+## EventBus
+Manages firing events and listener registration. A single instance exists per `Editor` instance, but again is not a singleton to prevent global namespace pollution. Almost all interactions with this will happen through controllers.
+
+## EditorPlugin
+
+Plugin entrypoint class. Plugins are first-class modules in this architecture. This means that "core" functions such as handling of typing normal keys, handling backspace/delete, handling basic text styles, etc... are all bundled as plugins which can be loaded on demand by the host app. 
+The `EditorPlugin` class is responsible for initialization of the plugin. This means registering any `Commands`, `Queries` and/or `Widgets` the command provides, and setting up event listeners. This all happens through the contoller instance, which the class receives in its `initialize` method
 
 ## Command
 
-Encapsulates an action on the model. A core collection of commands will be always available, but the idea 
-behind this interface is that external plugins should easily be able to extend it by registering their
-own custom commands. 
+Abstraction of a useful change to the vdom. Essentially a function, but kept as a class for future proofing (some disabled/enabled state might be added). Receives the (mutable) model instance in its constructor, which it can interact with through the `model.change` method. 
+This method is the single entrypoint for modifications to the vdom. Since only commands have access to this method, this means that any vdom modifications are guaranteed to be encapsulated in commands. The `model.change()` method takes a callback, which will receive a `Mutator` instance, through which the vdom can be edited. This in turn ensures proper usage of `Operations` at all times, enabling the basis for Operational Transformation and async editing in the future.
 
-A command only receives a reference to the Model, and thus cannot call other commands.
+## Query
 
+Abstraction of an information query on the vdom. Essentially, it is a command which is not allowed to modify the vdom at all. This enables some optimizations and further reduces the risk for unwanted side-effects
 
-## Compatibility Layers
+## Widget
 
-PernetRawEditor and LegacyEditor (not pictured) are compatibility versions of the RawEditor to allow existing plugins to keep
-functioning while the system is under construction. New code should avoid using their methods,
-but they are available in case quick fixes need to be made. For the time being, consuming code can expect
-to have access to the full LegacyRawEditor, but as mentioned, this will be deprecated soon(ish).
-
+Simply an ember component which a plugin can provide and register with the `controller.registerWidget` method. The component will receive the plugin's controller and the plugin instance itself as arguments, which allow it to perform actions on the vdom. The component is responsible for its own conditional rendering.
