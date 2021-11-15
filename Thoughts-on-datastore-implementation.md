@@ -165,7 +165,7 @@ Here, we have linked Alice and Bob with the `foaf:knows` predicate. In this case
 So when we put our cursor in alice&rsquo;s email address and start typing, lets answer the question again: what are we editing?
 
 According to the above definition, we are editing the resource with name Alice. However we could ask ourselves, are we also editing the resource with name Bob?
-In a pure RDF world, answering this question is simple: no. No triples with subject &ldquo;#alice&rdquo; were affected.
+In a pure RDF world, answering this question is simple: no. No triples with subject &ldquo;#bob&rdquo; were affected.
 
 In an editing world however, things are not so clear. Imagine &ldquo;#bob&rdquo; is not a person, but an Agenda. And &ldquo;#alice&rdquo; is an agenda-item. If we are interested in whether or not
 we are editing &ldquo;an agenda&rdquo;, intuition tells us that yes, when editing the agenda-item, we are also editing the agenda.
