@@ -33,11 +33,31 @@ datastore
     .asQuads()
 ```
 
+## Transformers
+
+Transformers are methods that return a new datastore instance.
+
 There are currently 3 transformers:
 - `limitToRange`: contracts the dataset to only contain quads which are relevant for the contextual nodes of that range (how these nodes are determined depends on the RangeContextStrategy)
 - `match`: filters the triples by matching subject, predicate, object in a similar way as sparql queries (pass in `null` where you would pass in a 
 variable). See below for the convenient "concise triple syntax" it supports. (it also supports rdfjs Term objects)
 - `transformDataset`: allows you to do whatever you want with the underlying dataset in a callback, but returns a real new datastore like the other transformers so you can keep the chain going.
+
+### Warning
+
+`limitToRange` should be considered experimental and might not work as you expect. Here is the current algorithm:
+
+- start building a new empty dataset
+- get the contextnodes for the range according to RangeContextStrategy
+- for all contextnodes, check if the node has a mapping to a Subject (does not consider parents, only if the node directly defines a subject)
+- if a subject is found, add all triples with that subject to the new dataset
+- return a new datastore with the new dataset as backend, and with copies of the node-to-term mappings
+
+Feedback with examples for what triple content you would expect for which scenarios would be appreciated.
+
+## Consumers
+
+Consumers are methods that _don't_ return a new datastore instance.
 
 There are currently 6 consumers:
 - `size`: gives you the amount of triples in the current datastore
