@@ -64,11 +64,11 @@ import { doc, paragraph, text } from "@lblod/ember-rdfa-editor/nodes";
 interface args {}
 
 export default class myeditorcomponent extends component<args> {
-  schema: schema = new schema({ nodes: [doc, paragraph, text], marks: {} });
-  +controller?: Controller
-  +onEditorInit(controller: Controller) {
-  +this.controller = controller;
-  +}
+  schema: schema = new schema({ nodes: [doc, paragraph, text], marks: {} })
++ controller?: Controller
++ onEditorInit(controller: Controller) {
++   this.controller = controller;
++ }
 }
 
 ```
@@ -76,7 +76,7 @@ export default class myeditorcomponent extends component<args> {
 {{!--my-editor.hbs--}}
 
 <editor @schema={{this.schema}} 
-        +@rdfaEditorInit={{this.onEditorInit}}
++       @rdfaEditorInit={{this.onEditorInit}}
 />
 ```
 
