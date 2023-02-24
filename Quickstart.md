@@ -25,10 +25,12 @@ plugins, as even basic functionality such as bold/italic and lists are packaged 
 
 The only strictly required argument to the basic editor is the [schema][pm-schema] argument. It defines which types of
 nodes
-the editor is aware of and how a document is structured. A minimal functional schema consists of 3 nodes: a `doc` node,
+the editor is aware of and how a document is structured. A minimal functional schema consists of 3 [node "specs"][pm-nodespecs]: a `doc` node,
 which defines the root node of the document, a paragraph node, and a `text` node, which defines, you guessed it, text.
-The `doc` node must
-come first in the node array.
+The two properties that make up the full schema specification are `nodes` and `marks`. While these are simple POJOs, 
+the ordering of the nodes in them _does matter_. When parsing html, prosemirror matches every incoming html element 
+against the specs, in top-to-bottom order. (There are [ways to override this][pm-priority], but they should be used as
+little as possible.).
 
 ```ts
 // my-editor.ts
@@ -40,7 +42,7 @@ interface args {
 }
 
 export default class myeditorcomponent extends component<args> {
-  schema: schema = new schema({ nodes: [doc, paragraph, text], marks: {} });
+  schema: schema = new schema({ nodes: {doc, paragraph, text}, marks: {} });
 }
 
 ```
@@ -69,7 +71,7 @@ import { doc, paragraph, text } from "@lblod/ember-rdfa-editor/nodes";
 interface args {}
 
 export default class myeditorcomponent extends component<args> {
-  schema: schema = new schema({ nodes: [doc, paragraph, text], marks: {} })
+  schema: schema = new schema({ nodes: {doc, paragraph, text}, marks: {} })
 + @tracked
 + controller?: SayController
 + @action
@@ -586,3 +588,5 @@ the future.
 [pm-state]: https://prosemirror.net/docs/ref/#state.EditorState
 
 [pm-transforms]: https://prosemirror.net/docs/guide/#transform
+
+[pm-priority]: https://prosemirror.net/docs/ref/#model.ParseRule.priority
