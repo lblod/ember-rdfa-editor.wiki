@@ -1,10 +1,10 @@
-### Installation
+# Installation
 
-#### Supported ember versions
+## Supported ember versions
 
 We currently support the latest lts and 3.28.
 
-#### Prerequisites
+## Prerequisites
 
 The editor currently has a peerdependency on [ember-appuniversum] and [ember-cli-sass].
 They can be installed as follows:
@@ -12,16 +12,16 @@ They can be installed as follows:
 - `ember install @appuniversum/ember-appuniversum`.
 - `ember install ember-cli-sass`
 
-#### Installation
+## Installation
 
 `ember install @lblod/ember-rdfa-editor@v3`
 
-### Minimal Setup
+# Minimal Setup
 
 The editor is structured as a core component with a suite of plugins. It is rare to run the editor without any
 plugins, as even basic functionality such as bold/italic and lists are packaged as plugins.
 
-#### A word about schemas
+## A word about schemas
 
 The only strictly required argument to the basic editor is the [schema][pm-schema] argument. It defines which types of
 nodes
@@ -52,7 +52,7 @@ export default class myeditorcomponent extends component<args> {
 
 ```
 
-#### Controlling the editor
+## Controlling the editor
 
 In almost all cases, you'll need some kind of way to interact with the editor from your javascript code.
 For this, we use a callback:
@@ -96,7 +96,7 @@ this.controller.setHtmlContent("<p>hello world!</p>")
 
 All properties of the controller are tracked, so you can simply use ember reactivity patterns as normal.
 
-### A more complete example
+# A more complete example
 
 The minimal example demonstrates the capability to start from scratch and build an editor completely to your needs.
 However, for most applications, it's really a bit _too_ barebones.
@@ -236,7 +236,7 @@ as much flexibility as possible. And really, it's not that bad.
 
 First, lets look at the 2 new arguments.
 
-#### Plugins
+## Plugins
 
 The term "plugin" has historically been, and unfortunately still is, a bit overloaded when it comes to the editor.
 In essence there are 2 definitions:
@@ -262,7 +262,7 @@ In the case of the table plugin, these Plugin instances are exported directly. S
 instead, allowing them to take in configuration arguments. Every plugin will provide its own documentation on how to
 import it and set it up.
 
-#### Nodeviews
+## Nodeviews
 
 The term NodeView once again comes directly [from Prosemirror][pm-nodeviews]. They provide a way to directly manage
 the View (= DOM representation) of a certain node. This is mainly used to provide special UI and controls within the
@@ -271,7 +271,7 @@ text.
 The details of these concepts are only relevant when the need arises to create your own plugins. For general use, it's a
 matter of importing everything from the plugin bundle and putting the lego blocks in the right places.
 
-#### Schema
+## Schema
 
 We've already encountered the schema, but here it's taken a more realistic form. For most nodes, it's easy to see why
 they're included. But this also demonstrates that the schema is exhaustive and explicit. When the editor parses an HTML
@@ -282,7 +282,7 @@ To learn more about node definitions, which are called NodeSpecs, [go here][pm-n
 
 With this in mind, we can understand some of the less intuitive nodes the editor provides.
 
-##### block_rdfa, inline_rdfa and invisible_rdfa
+### block_rdfa, inline_rdfa and invisible_rdfa
 
 In traditional wysiwyg documents, html elements, with very few exceptions, are really only used to manipulate the
 visible output to what the user expects.
@@ -295,7 +295,7 @@ While in a lot of applications we achieve this by defining custom nodes
 for rdfa that we expect and want to provide tooling for, we need a "catchall" to make sure that any rdfa we do not
 explicitly manage is still at least preserved as-is.
 
-##### repaired_block
+### repaired_block
 
 The HTML spec defines explicit rules for the allowed types of content in every html element. Unfortunately, it is
 extremely common to ignore these rules, and browsers are incredibly good at rendering "erroneous" html.
@@ -306,7 +306,7 @@ a `p`) inside an "inline" node (such as a `span`).
 explicitly managed. The `repaired_block` node captures erroneous block elements inside inline elements, and converts
 them to `span` elements with their attributes preserved.
 
-### All the bells and whistles
+# All the bells and whistles
 
 At present we provide one last layer of convenience on top of what we've described above: the EditorContainer component.
 
@@ -372,7 +372,7 @@ At present we provide one last layer of convenience on top of what we've describ
 
 Let's go top to bottom.
 
-#### EditorContainer
+## EditorContainer
 
 This component doesn't do much more than provide the scaffolding for the three main blocks: the toolbar, the main
 editing area, and the sidebar. If you were familiar with the editor before version 3.0.0, this is effectively the
@@ -416,11 +416,11 @@ interface EditorOptions {
 }
 ```
 
-#### :top
+## :top
 
 Area at the top of the editor. Ideal place to put a toolbar.
 
-#### Toolbar
+## Toolbar
 
 We no longer impose our toolbar design on every consuming app, but we do still provide it, in a more flexible form
 than ever before. It provides the Group, Spacer and Divider contextual components. A Divider is a vertical line for
@@ -429,33 +429,33 @@ when adjacent to other groups.
 A Spacer is simply an element with `width` set to 100%, which in the `flex` context of the toolbar means it functions
 as a sort of space-eater, pushing adjacent items away.
 
-#### Plugin UI
+## Plugin UI
 
 Here we can also see what used to be called "widgets". These are essentially nothing more than some convenient UI
 provided by plugins so you don't have to make it yourself. In practice, and especially for plugins in the
 `@lblod/ember-rdfa-editor-lblod-plugins` project, these widgets can be very complex and house entire CRUD apps within
 them.
 
-#### :default
+## :default
 
 This is the main editing area, and designed to render the editor component.
 
-#### :aside
+## :aside
 
 A vertical "tool" area to the right of the main editing area.
 
-#### Sidebar
+## Sidebar
 
 A similar story as the toolbar, essentially a modular version of the old sidebar. It provides the
 `Collapsible` contextual component for grouping related actions.
 
-#### Other building blocks
+## Other building blocks
 
 Not shown here, but most of the buttons provided by the plugins are simply prewired versions of `Toolbar::Button`
 and `Toolbar::Dropdown` components. These are also exported to be used as a quick way to hook up extra logic
 while maintaining a consistent look with the rest of the toolbar.
 
-#### disclaimer
+## disclaimer
 
 We are aware the current design of this component is suboptimal. For instance: except in very early initialization,
 a controller will always be available. However, we are forced to mark it as optional, and indeed, quite a few
@@ -463,7 +463,7 @@ components need to take into account that controller access is not guaranteed. G
 lifecycle, this is cumbersome. We're aware of this, and will likely improve the developer experience in following
 iterations.
 
-### Commands
+# Commands
 
 The astute reader will have noticed a hitherto unmentioned method being referenced in the above template.
 Here's its definition:
@@ -501,7 +501,7 @@ how the bold/italic/underline/etc buttons calculate their active state.
 The call to `controller.focus` is very commonly seen on buttons, since the click steals away the focus, and typically
 users expect to be able to continue typing immediately after inserting something.
 
-#### Going deeper
+## Going deeper
 
 If the provided commands are insufficient, you'll need to drop one level of abstraction lower, and
 use [transforms][pm-transforms]. This is the heart of the editing engine, and allows you to do literally anything
