@@ -238,7 +238,7 @@ First, lets look at the 2 new arguments.
 
 #### Plugins
 
-The word plugin has historically been, and unfortunately still is, a bit overloaded when it comes to the editor.
+The term "plugin" has historically been, and unfortunately still is, a bit overloaded when it comes to the editor.
 In essence there are 2 definitions:
 
 - a high level "bundle" that provides a certain feature
