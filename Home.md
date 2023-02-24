@@ -2,4 +2,4 @@
 
 Linked-data aware contenteditable editor
 
-[Start here](Quickstart.md)
+[Start here](https://github.com/lblod/ember-rdfa-editor/wiki/Quickstart)
