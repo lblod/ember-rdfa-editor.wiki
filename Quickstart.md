@@ -285,7 +285,7 @@ With this in mind, we can understand some of the less intuitive nodes the editor
 ##### block_rdfa, inline_rdfa and invisible_rdfa
 
 In traditional wysiwyg documents, html elements, with very few exceptions, are really only used to manipulate the
-visible output to what the user expects. 
+visible output to what the user expects.
 This means that most editors can actually get by with a very minimal subset of html.
 For example: we could normalize deeply nested tree `div` elements to a visually equivalent list of adjactend `p`
 elements, which are much easier to manage.
@@ -306,6 +306,266 @@ a `p`) inside an "inline" node (such as a `span`).
 explicitly managed. The `repaired_block` node captures erroneous block elements inside inline elements, and converts
 them to `span` elements with their attributes preserved.
 
+### All the bells and whistles
+
+At present we provide one last layer of convenience on top of what we've described above: the EditorContainer component.
+
+```handlebars
+{{!--my-editor.hbs--}}
+<EditorContainer>
+    <:top>
+        <Toolbar as |Tb|>
+            <Tb.Group>
+                <Plugins::History::Undo @controller={{this.controller}}/>
+                <Plugins::History::Redo @controller={{this.controller}}/>
+            </Tb.Group>
+            <Tb.Group>
+                <Plugins::TextStyle::Bold @controller={{this.controller}}/>
+                <Plugins::TextStyle::Italic @controller={{this.controller}}/>
+                <Plugins::TextStyle::Strikethrough @controller={{this.controller}}/>
+                <Plugins::TextStyle::Underline @controller={{this.controller}}/>
+                <Plugins::TextStyle::Subscript @controller={{this.controller}}/>
+                <Plugins::TextStyle::Superscript @controller={{this.controller}}/>
+            </Tb.Group>
+            <Tb.Group>
+                <Plugins::List::Unordered @controller={{this.controller}}/>
+                <Plugins::List::Ordered @controller={{this.controller}}/>
+                <Plugins::List::IndentationControls @controller={{this.controller}}/>
+            </Tb.Group>
+            <Tb.Group>
+                <Plugins::Link::LinkMenu @controller={{this.controller}}/>
+            </Tb.Group>
+            <Tb.Group>
+                <Plugins::Table::TableMenu @controller={{this.controller}}/>
+            </Tb.Group>
+            <Tb.Group>
+                <Plugins::Heading::HeadingMenu @controller={{this.controller}}/>
+            </Tb.Group>
+            <Tb.Spacer />
+            <Tb.Group>
+                <Plugins::RdfaBlockRender::RdfaBlocksToggle @controller={{this.controller}}/>
+            </Tb.Group>
+        </Toolbar>
+    </:top>
+
+    <:default>
+        <Editor @schema={{this.schema}}
+                @plugins={{this.plugins}}
+                @nodeViews={{this.nodeViews}}
+                @rdfaEditorInit={{this.rdfaEditorInit}}
+        />
+    </:default>
+    <:aside>
+        <Sidebar as |Sb|>
+            <Sb.Collapsible @title="Hello!">
+                <button type="button"
+                    {{on "click" this.insertHelloWorld}}>
+                    Hello World!
+                </button>
+
+            </Sb.Collapsible>
+            <Plugins::Link::LinkEditor @controller={{this.controller}}/>
+        </Sidebar>
+    </:aside>
+</EditorContainer>
+```
+
+Let's go top to bottom.
+
+#### EditorContainer
+
+This component doesn't do much more than provide the scaffolding for the three main blocks: the toolbar, the main
+editing area, and the sidebar. If you were familiar with the editor before version 3.0.0, this is effectively the
+equivalent of the RdfaEditor component, but instead of passing everything through component arguments, we now
+rely on ember composition features like contextual components and named blocks.
+It takes the following arguments, which mainly control some css classes:
+```ts
+
+interface EditorContainerArgs {
+  editorOptions?: EditorOptions;
+  /**
+   * Show bouncing dots instead of the :default block
+   */
+  loading?: boolean;
+
+  /**
+   * Show a border around elements with rdfa.
+   * Mainly for informative purposes as it greatly disturbs the visual structure
+   * Meant to be controlled by some sort of toggle.
+   */
+  showRdfaBlocks?: boolean;
+  
+}
+interface EditorOptions {
+  /**
+   * Whether or not to style the editing area as an A4-ish page
+   */
+  showPaper?: boolean;
+  /**
+   * Moves the toolbar to the bottom of the page, with css tricks
+   */
+  showToolbarBottom?: boolean;
+  /**
+   * Shows a left sidebar with information of rdfa context of the element under the cursor
+   * At the time of writing, it is unclear how these three options exactly interact as they are carried over from 
+   * the before-time, and will likely be reworked.
+   */
+  showRdfaHover?: boolean;
+  showRdfa?: boolean;
+  showRdfaHighlight?: boolean;
+}
+```
+
+#### :top
+
+Area at the top of the editor. Ideal place to put a toolbar.
+
+#### Toolbar
+
+We no longer impose our toolbar design on every consuming app, but we do still provide it, in a more flexible form
+than ever before. It provides the Group, Spacer and Divider contextual components. A Divider is a vertical line for
+visual separation. A Group is meant for a logical group of related controls, and will render a Divider automatically
+when adjacent to other groups.
+A Spacer is simply an element with `width` set to 100%, which in the `flex` context of the toolbar means it functions
+as a sort of space-eater, pushing adjacent items away.
+
+#### Plugin UI
+
+Here we can also see what used to be called "widgets". These are essentially nothing more than some convenient UI
+provided by plugins so you don't have to make it yourself. In practice, and especially for plugins in the
+`@lblod/ember-rdfa-editor-lblod-plugins` project, these widgets can be very complex and house entire CRUD apps within
+them.
+
+#### :default
+
+This is the main editing area, and designed to render the editor component.
+
+#### :aside
+
+A vertical "tool" area to the right of the main editing area.
+
+#### Sidebar
+
+A similar story as the toolbar, essentially a modular version of the old sidebar. It provides the
+`Collapsible` contextual component for grouping related actions.
+
+#### Other building blocks
+
+Not shown here, but most of the buttons provided by the plugins are simply prewired versions of `Toolbar::Button`
+and `Toolbar::Dropdown` components. These are also exported to be used as a quick way to hook up extra logic
+while maintaining a consistent look with the rest of the toolbar.
+
+#### disclaimer
+
+We are aware the current design of this component is suboptimal. For instance: except in very early initialization,
+a controller will always be available. However, we are forced to mark it as optional, and indeed, quite a few
+components need to take into account that controller access is not guaranteed. Given that only happens once in the
+lifecycle, this is cumbersome. We're aware of this, and will likely improve the developer experience in following
+iterations.
+
+### Commands
+
+The astute reader will have noticed a hitherto unmentioned method being referenced in the above template.
+Here's its definition:
+
+```ts
+// to be added to my-editor.ts
+import { insertHtml } from "@lblod/ember-rdfa-editor/commands";
+
+export default class MyEditor extends Component<Args> {
+  @action
+  insertHelloWorld() {
+    if (!this.controller) {
+      return;
+    }
+    const { to, from } = this.controller.activeEditorState.selection;
+    this.controller.focus();
+    this.controller.doCommand(insertHtml("<p>hello world</p>", to, from));
+  }
+
+}
+```
+
+With this, we demonstrate the most common way to execute editing actions programmatically: through the use
+of [commands][pm-commands]. Commands are simply functions which take in a [State][pm-state] and, optionally,
+a dispatch function and a reference to the current SayView instance. They return true when they were succesful,
+and false when not.
+The aforementioned insertHtml function is actually a higher-order function _returning_ a command function, which is
+the standard way of providing arguments to commands. Many commands simply take no arguments and are exported as-is,
+in which case they typically operate on the current selection.
+
+Besides `doCommand`, which, you know, _does the thing_, there is also `checkCommand`. This is essentially a "dry-run"
+mode, where the command will report success or failure without actually executing. This is extremely useful, and is
+how the bold/italic/underline/etc buttons calculate their active state.
+
+The call to `controller.focus` is very commonly seen on buttons, since the click steals away the focus, and typically
+users expect to be able to continue typing immediately after inserting something.
+
+#### Going deeper
+
+If the provided commands are insufficient, you'll need to drop one level of abstraction lower, and
+use [transforms][pm-transforms]. This is the heart of the editing engine, and allows you to do literally anything
+prosemirror is capable of. It is also what commands use to do their thing: commands are simply conveniently wrapped 
+functions that use transforms do change the document. Beside the convention for their return value, and their ability to
+"dry-run", they are nothing special.
+
+The primary way we do transformations is as follows:
+- start a transaction, using `this.controller.activeEditorState.tr`,
+- use the transaction's methods to transform the state
+- dispatch the transaction to "apply" and make the view update, using `this.controller.activeView.dispatch(transaction)`
+
+There is technically an even lower level of abstraction called Steps, but even in say-editor internals we haven't 
+needed them yet.
+
+
+We provide a more convenient interface for this flow:
+```ts
+this.controller.withTransaction(tr => {
+  // do stuff
+  return tr;
+});
+
+```
+which abstracts away the creation and dispatch of the transaction.
+
+In practice, we've found that this is really best kept for simple cases where 
+creating a command feels like overkill. An example from the implementation of the link plugin:
+
+```ts
+
+function removeLink() {
+  this.controller.withTransaction(
+    (tr) => {
+      return tr.replaceWith(
+        this.pos,
+        this.pos + this.node.nodeSize,
+        this.node.content
+      );
+    },
+    { view: this.controller.mainEditorView }
+  );
+}
+```
+
+We recommend creating commands for more complex occasions. Once `withTransaction` blocks become complex, the temptation
+to reuse the controller grows, and while that's not explicitly disallowed, it becomes very confusing.
+tldr: don't do this:
+```ts
+  this.controller.withTransaction(
+  (tr) => {
+    // not always a problem, but not a great idea nonetheless
+    this.controller.doCommand(somethingElse);
+    return tr.replaceWith(
+      this.pos,
+      this.pos + this.node.nodeSize,
+      this.node.content
+    );
+  }
+);
+```
+
+Reusing commands within other commands is also less intuitive than we'd like, and we're looking to improve that in
+the future.
 
 [ember-appuniversum]: https://github.com/appuniversum/ember-appuniversum
 
@@ -320,3 +580,9 @@ them to `span` elements with their attributes preserved.
 [pm-nodespecs]: https://prosemirror.net/docs/ref/#model.NodeSpec
 
 [mdn-phrasing]:https://developer.mozilla.org/en-US/docs/Web/HTML/Content_categories#phrasing_content
+
+[pm-commands]: https://prosemirror.net/docs/ref/#commands
+
+[pm-state]: https://prosemirror.net/docs/ref/#state.EditorState
+
+[pm-transforms]: https://prosemirror.net/docs/guide/#transform
